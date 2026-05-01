@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WezzCraft Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Custom Title Bar -->
+  <div class="titlebar">
+    <div class="titlebar-drag">
+      <div class="titlebar-logo">
+        <i class="fas fa-cube"></i>
+        <span>WezzCraft Launcher</span>
+      </div>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-minimize" class="titlebar-btn"><i class="fas fa-minus"></i></button>
+      <button id="btn-maximize" class="titlebar-btn"><i class="fas fa-square"></i></button>
+      <button id="btn-close" class="titlebar-btn btn-close"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="user-panel" id="user-panel">
+        <div class="user-avatar">
+          <img id="user-skin-head" src="" alt="skin" style="display:none;">
+          <i class="fas fa-user-astronaut" id="user-icon"></i>
+        </div>
+        <div class="user-info">
+          <span class="username" id="display-username">Nie zalogowano</span>
+          <span class="user-type" id="display-user-type">Offline</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">MENU GŁÓWNE</span>
+        <button class="nav-item active" data-page="home">
+          <i class="fas fa-home"></i><span>Strona główna</span>
+        </button>
+        <button class="nav-item" data-page="login">
+          <i class="fas fa-sign-in-alt"></i><span>Logowanie</span>
+        </button>
+        <button class="nav-item" data-page="play">
+          <i class="fas fa-play"></i><span>Uruchom grę</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">MODYFIKACJE</span>
+        <button class="nav-item" data-page="fps-mods">
+          <i class="fas fa-tachometer-alt"></i><span>Mody FPS</span>
+        </button>
+        <button class="nav-item" data-page="client-mods">
+          <i class="fas fa-puzzle-piece"></i><span>Modyfikacje klienta</span>
+        </button>
+        <button class="nav-item" data-page="custom-mods">
+          <i class="fas fa-folder-plus"></i><span>Własne mody</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <span class="nav-label">PERSONALIZACJA</span>
+        <button class="nav-item" data-page="skins">
+          <i class="fas fa-tshirt"></i><span>Zmiana skina</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <i class="fas fa-cog"></i><span>Ustawienia</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="version-info">WezzCraft v1.0.0</span>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content">
+      <!-- HOME PAGE -->
+      <div class="page active" id="page-home">
+        <div class="page-header">
+          <h1><i class="fas fa-cube"></i> WezzCraft Launcher</h1>
+          <p>Twój własny klient Minecraft z wbudowanymi modami FPS</p>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-card hero-card">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+              <h2>Gotowy do gry?</h2>
+              <p>Uruchom Minecraft z wbudowanymi optymalizacjami FPS</p>
+              <button class="btn btn-primary btn-lg" id="quick-play-btn">
+                <i class="fas fa-play"></i> Uruchom grę
+              </button>
+            </div>
+          </div>
+
+          <div class="home-card stat-card">
+            <i class="fas fa-memory"></i>
+            <div class="stat-info">
+              <span class="stat-value" id="home-ram">4 GB</span>
+              <span class="stat-label">Przydzielony RAM</span>
+            </div>
+          </div>
+
+          <div class="home-card stat-card">
+            <i class="fas fa-cubes"></i>
+            <div class="stat-info">
+              <span class="stat-value" id="home-mods-count">0</span>
+              <span class="stat-label">Zainstalowane mody</span>
+            </div>
+          </div>
+
+          <div class="home-card stat-card">
+            <i class="fas fa-gamepad"></i>
+            <div class="stat-info">
+              <span class="stat-value" id="home-version">1.20.4</span>
+              <span class="stat-label">Wersja Minecraft</span>
+            </div>
+          </div>
+
+          <div class="home-card info-card">
+            <h3><i class="fas fa-bolt"></i> Mody FPS</h3>
+            <p>Wbudowane optymalizacje zwiększające wydajność gry. Aktywuj je w zakładce "Mody FPS".</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Sodium - optymalizacja renderowania</li>
+              <li><i class="fas fa-check"></i> Lithium - optymalizacja serwera</li>
+              <li><i class="fas fa-check"></i> Phosphor - optymalizacja oświetlenia</li>
+              <li><i class="fas fa-check"></i> LazyDFU - szybsze ładowanie</li>
+            </ul>
+          </div>
+
+          <div class="home-card info-card">
+            <h3><i class="fas fa-puzzle-piece"></i> Modyfikacje</h3>
+            <p>Zarządzaj modami klienta i dodawaj własne modyfikacje.</p>
+            <ul class="feature-list">
+              <li><i class="fas fa-check"></i> Dodawanie własnych modów .jar</li>
+              <li><i class="fas fa-check"></i> Włączanie/wyłączanie modów</li>
+              <li><i class="fas fa-check"></i> Menedżer modyfikacji klienta</li>
+              <li><i class="fas fa-check"></i> Auto-konfiguracja modów</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGIN PAGE -->
+      <div class="page" id="page-login">
+        <div class="page-header">
+          <h1><i class="fas fa-sign-in-alt"></i> Logowanie</h1>
+          <p>Zaloguj się na swoje konto Minecraft</p>
+        </div>
+
+        <div class="login-container">
+          <div class="login-tabs">
+            <button class="login-tab active" data-login-type="premium">
+              <i class="fas fa-crown"></i> Premium (Microsoft)
+            </button>
+            <button class="login-tab" data-login-type="offline">
+              <i class="fas fa-user"></i> Non-Premium (Offline)
+            </button>
+          </div>
+
+          <div class="login-form" id="login-premium" style="display: block;">
+            <div class="login-card">
+              <div class="login-icon">
+                <i class="fab fa-microsoft"></i>
+              </div>
+              <h3>Logowanie Microsoft</h3>
+              <p>Zaloguj się przy użyciu konta Microsoft powiązanego z Minecraft.</p>
+              <button class="btn btn-primary btn-block" id="btn-microsoft-login">
+                <i class="fab fa-microsoft"></i> Zaloguj przez Microsoft
+              </button>
+              <div class="login-status" id="premium-status"></div>
+            </div>
+          </div>
+
+          <div class="login-form" id="login-offline" style="display: none;">
+            <div class="login-card">
+              <div class="login-icon">
+                <i class="fas fa-user-shield"></i>
+              </div>
+              <h3>Tryb Offline</h3>
+              <p>Graj bez konta premium. Wpisz swoją nazwę użytkownika.</p>
+              <div class="form-group">
+                <label for="offline-username">Nazwa użytkownika</label>
+                <input type="text" id="offline-username" placeholder="Wpisz nick..." maxlength="16" class="form-input">
+              </div>
+              <button class="btn btn-primary btn-block" id="btn-offline-login">
+                <i class="fas fa-sign-in-alt"></i> Zaloguj offline
+              </button>
+              <div class="login-status" id="offline-status"></div>
+            </div>
+          </div>
+
+          <div class="current-account" id="current-account" style="display: none;">
+            <div class="account-card">
+              <div class="account-avatar">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <div class="account-info">
+                <h3 id="account-name">Username</h3>
+                <span class="account-type" id="account-type">Premium</span>
+              </div>
+              <button class="btn btn-danger" id="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Wyloguj
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAY PAGE -->
+      <div class="page" id="page-play">
+        <div class="page-header">
+          <h1><i class="fas fa-play"></i> Uruchom Minecraft</h1>
+          <p>Wybierz wersję i uruchom grę</p>
+        </div>
+
+        <div class="play-container">
+          <div class="play-main-card">
+            <div class="play-version-select">
+              <label>Wersja Minecraft:</label>
+              <select id="mc-version" class="form-select">
+                <option value="1.20.4">1.20.4 (Najnowsza)</option>
+                <option value="1.20.3">1.20.3</option>
+                <option value="1.20.2">1.20.2</option>
+                <option value="1.20.1">1.20.1</option>
+                <option value="1.20">1.20</option>
+                <option value="1.19.4">1.19.4</option>
+                <option value="1.19.3">1.19.3</option>
+                <option value="1.19.2">1.19.2</option>
+                <option value="1.18.2">1.18.2</option>
+                <option value="1.17.1">1.17.1</option>
+                <option value="1.16.5">1.16.5</option>
+                <option value="1.12.2">1.12.2</option>
+                <option value="1.8.9">1.8.9</option>
+                <option value="1.7.10">1.7.10</option>
+              </select>
+            </div>
+
+            <div class="play-loader-select">
+              <label>Mod Loader:</label>
+              <select id="mod-loader" class="form-select">
+                <option value="vanilla">Vanilla</option>
+                <option value="fabric" selected>Fabric (Zalecany)</option>
+                <option value="forge">Forge</option>
+              </select>
+            </div>
+
+            <div class="play-ram-display">
+              <label>RAM:</label>
+              <span id="play-ram-value">4 GB</span>
+            </div>
+
+            <div class="play-launch-area">
+              <button class="btn btn-play" id="btn-launch">
+                <i class="fas fa-play"></i>
+                <span>URUCHOM GRĘ</span>
+              </button>
+              <div class="launch-progress" id="launch-progress" style="display: none;">
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">Przygotowywanie...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FPS MODS PAGE -->
+      <div class="page" id="page-fps-mods">
+        <div class="page-header">
+          <h1><i class="fas fa-tachometer-alt"></i> Mody FPS</h1>
+          <p>Wbudowane optymalizacje wydajności gry</p>
+        </div>
+
+        <div class="mods-grid">
+          <div class="mod-card fps-mod" data-mod="sodium">
+            <div class="mod-icon"><i class="fas fa-bolt"></i></div>
+            <div class="mod-info">
+              <h3>Sodium</h3>
+              <p>Zaawansowana optymalizacja renderowania. Zastępuje silnik renderowania Minecraft, znacznie zwiększając FPS.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-render">Renderowanie</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="sodium" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="lithium">
+            <div class="mod-icon"><i class="fas fa-server"></i></div>
+            <div class="mod-info">
+              <h3>Lithium</h3>
+              <p>Optymalizacja silnika gry. Poprawia wydajność fizyki, AI, i ogólną mechanikę gry.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-server">Silnik gry</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="lithium" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="phosphor">
+            <div class="mod-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="mod-info">
+              <h3>Phosphor</h3>
+              <p>Optymalizacja silnika oświetlenia. Redukuje lag spowodowany obliczeniami światła.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-lighting">Oświetlenie</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="phosphor" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="lazydfu">
+            <div class="mod-icon"><i class="fas fa-rocket"></i></div>
+            <div class="mod-info">
+              <h3>LazyDFU</h3>
+              <p>Przyspiesza ładowanie gry poprzez opóźnienie inicjalizacji DataFixerUpper.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-startup">Start gry</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="lazydfu" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="entityculling">
+            <div class="mod-icon"><i class="fas fa-eye-slash"></i></div>
+            <div class="mod-info">
+              <h3>Entity Culling</h3>
+              <p>Ukrywa entity, które nie są widoczne, zmniejszając obciążenie GPU.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-render">Renderowanie</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="entityculling">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="ferritecore">
+            <div class="mod-icon"><i class="fas fa-memory"></i></div>
+            <div class="mod-info">
+              <h3>FerriteCore</h3>
+              <p>Zmniejsza zużycie pamięci RAM przez Minecraft. Idealne dla słabszych komputerów.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-memory">Pamięć</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="ferritecore">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="smoothboot">
+            <div class="mod-icon"><i class="fas fa-hourglass-half"></i></div>
+            <div class="mod-info">
+              <h3>Smooth Boot</h3>
+              <p>Optymalizuje wykorzystanie CPU podczas ładowania gry, zapobiegając zamrożeniu systemu.</p>
+              <div class="mod-tags">
+                <span class="tag tag-performance">Wydajność</span>
+                <span class="tag tag-startup">Start gry</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="smoothboot">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card fps-mod" data-mod="iris">
+            <div class="mod-icon"><i class="fas fa-palette"></i></div>
+            <div class="mod-info">
+              <h3>Iris Shaders</h3>
+              <p>Wsparcie dla shaderów kompatybilne z Sodium. Piękna grafika bez utraty wydajności.</p>
+              <div class="mod-tags">
+                <span class="tag tag-visual">Wygląd</span>
+                <span class="tag tag-render">Shadery</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="fps-mod-toggle" data-mod="iris">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENT MODS PAGE -->
+      <div class="page" id="page-client-mods">
+        <div class="page-header">
+          <h1><i class="fas fa-puzzle-piece"></i> Modyfikacje klienta</h1>
+          <p>Wbudowane modyfikacje rozszerzające funkcjonalność klienta</p>
+        </div>
+
+        <div class="mods-grid">
+          <div class="mod-card client-mod" data-mod="minimap">
+            <div class="mod-icon"><i class="fas fa-map"></i></div>
+            <div class="mod-info">
+              <h3>Xaero's Minimap</h3>
+              <p>Dodaje minimapę z zaznaczonymi waypointami, mobami i graczami na ekranie.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-hud">HUD</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="minimap">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="inventory-sort">
+            <div class="mod-icon"><i class="fas fa-sort-amount-down"></i></div>
+            <div class="mod-info">
+              <h3>Inventory Sorter</h3>
+              <p>Automatyczne sortowanie ekwipunku jednym kliknięciem. Porządek w inventory!</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-inventory">Ekwipunek</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="inventory-sort">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="fullbright">
+            <div class="mod-icon"><i class="fas fa-sun"></i></div>
+            <div class="mod-info">
+              <h3>Fullbright</h3>
+              <p>Pełna jasność – widoczność w ciemnych jaskiniach bez pochodni.</p>
+              <div class="mod-tags">
+                <span class="tag tag-visual">Wygląd</span>
+                <span class="tag tag-lighting">Oświetlenie</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="fullbright">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="armor-status">
+            <div class="mod-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="mod-info">
+              <h3>Armor Status HUD</h3>
+              <p>Wyświetla stan zbroi i narzędzi na ekranie w czasie rzeczywistym.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-hud">HUD</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="armor-status">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="coords">
+            <div class="mod-icon"><i class="fas fa-crosshairs"></i></div>
+            <div class="mod-info">
+              <h3>Coordinate Display</h3>
+              <p>Wyświetla koordynaty XYZ, kierunek i biom na ekranie.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-hud">HUD</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="coords">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="fps-display">
+            <div class="mod-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="mod-info">
+              <h3>FPS Counter</h3>
+              <p>Wyświetla aktualny FPS, ping i TPS na ekranie w grze.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-hud">HUD</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="fps-display" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="chat-tweaks">
+            <div class="mod-icon"><i class="fas fa-comments"></i></div>
+            <div class="mod-info">
+              <h3>Chat Tweaks</h3>
+              <p>Ulepszenia czatu: filtry, kolorowanie, dłuższa historia wiadomości.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-chat">Czat</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="chat-tweaks">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="mod-card client-mod" data-mod="zoom">
+            <div class="mod-icon"><i class="fas fa-search-plus"></i></div>
+            <div class="mod-info">
+              <h3>Zoom (OptiFine-style)</h3>
+              <p>Przybliżenie widoku klawiszem C – jak w OptiFine, bez utraty FPS.</p>
+              <div class="mod-tags">
+                <span class="tag tag-utility">Użyteczność</span>
+                <span class="tag tag-visual">Wygląd</span>
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" class="client-mod-toggle" data-mod="zoom" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUSTOM MODS PAGE -->
+      <div class="page" id="page-custom-mods">
+        <div class="page-header">
+          <h1><i class="fas fa-folder-plus"></i> Własne mody</h1>
+          <p>Dodawaj i zarządzaj swoimi własnymi modami</p>
+        </div>
+
+        <div class="custom-mods-container">
+          <div class="mods-toolbar">
+            <button class="btn btn-primary" id="btn-add-mod">
+              <i class="fas fa-plus"></i> Dodaj mod (.jar)
+            </button>
+            <button class="btn btn-secondary" id="btn-open-mods-folder">
+              <i class="fas fa-folder-open"></i> Otwórz folder modów
+            </button>
+            <button class="btn btn-secondary" id="btn-refresh-mods">
+              <i class="fas fa-sync-alt"></i> Odśwież
+            </button>
+          </div>
+
+          <div class="mods-list" id="custom-mods-list">
+            <div class="empty-state">
+              <i class="fas fa-box-open"></i>
+              <h3>Brak własnych modów</h3>
+              <p>Kliknij "Dodaj mod" aby dodać swój pierwszy mod do gry</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKINS PAGE -->
+      <div class="page" id="page-skins">
+        <div class="page-header">
+          <h1><i class="fas fa-tshirt"></i> Zmiana skina</h1>
+          <p>Zmień wygląd swojej postaci w grze</p>
+        </div>
+
+        <div class="skins-container">
+          <div class="skin-preview-area">
+            <div class="skin-preview" id="skin-preview">
+              <div class="skin-placeholder">
+                <i class="fas fa-user-alt"></i>
+                <p>Podgląd skina</p>
+              </div>
+              <img id="skin-preview-img" src="" alt="Skin Preview" style="display: none; max-width: 100%; image-rendering: pixelated;">
+            </div>
+          </div>
+
+          <div class="skin-controls">
+            <div class="skin-upload-card">
+              <h3><i class="fas fa-upload"></i> Wgraj własnego skina</h3>
+              <p>Wybierz plik PNG skina (64x64 lub 64x32)</p>
+              <button class="btn btn-primary" id="btn-upload-skin">
+                <i class="fas fa-file-image"></i> Wybierz plik skina
+              </button>
+              <span class="skin-filename" id="skin-filename">Nie wybrano pliku</span>
+            </div>
+
+            <div class="skin-model-card">
+              <h3><i class="fas fa-user"></i> Model postaci</h3>
+              <div class="model-options">
+                <label class="model-option">
+                  <input type="radio" name="skin-model" value="classic" checked>
+                  <span class="model-label">
+                    <i class="fas fa-male"></i> Klasyczny (Steve)
+                  </span>
+                </label>
+                <label class="model-option">
+                  <input type="radio" name="skin-model" value="slim">
+                  <span class="model-label">
+                    <i class="fas fa-female"></i> Slim (Alex)
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="skin-gallery-card">
+              <h3><i class="fas fa-images"></i> Galeria skinów</h3>
+              <div class="skin-gallery" id="skin-gallery">
+                <div class="gallery-skin" data-skin="steve">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #6b8e23, #4a6741);"></div>
+                  <span>Steve</span>
+                </div>
+                <div class="gallery-skin" data-skin="alex">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #d4a574, #a0785a);"></div>
+                  <span>Alex</span>
+                </div>
+                <div class="gallery-skin" data-skin="ender">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #1a1a2e, #4a0080);"></div>
+                  <span>Ender</span>
+                </div>
+                <div class="gallery-skin" data-skin="creeper">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #00ff00, #006600);"></div>
+                  <span>Creeper</span>
+                </div>
+                <div class="gallery-skin" data-skin="diamond">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #00d4ff, #0080b3);"></div>
+                  <span>Diamond</span>
+                </div>
+                <div class="gallery-skin" data-skin="nether">
+                  <div class="gallery-skin-img" style="background: linear-gradient(135deg, #ff4500, #8b0000);"></div>
+                  <span>Nether</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btn-apply-skin">
+              <i class="fas fa-check"></i> Zastosuj skina
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
+      <div class="page" id="page-settings">
+        <div class="page-header">
+          <h1><i class="fas fa-cog"></i> Ustawienia</h1>
+          <p>Skonfiguruj launcher i grę</p>
+        </div>
+
+        <div class="settings-container">
+          <div class="settings-section">
+            <h3><i class="fas fa-memory"></i> Pamięć RAM</h3>
+            <div class="setting-item">
+              <label>Przydzielony RAM dla Minecraft:</label>
+              <div class="ram-slider-container">
+                <input type="range" id="ram-slider" min="1" max="16" value="4" step="1" class="ram-slider">
+                <span class="ram-value" id="ram-value">4 GB</span>
+              </div>
+              <p class="setting-hint">Zalecane: 4-8 GB dla gry z modami</p>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-folder"></i> Katalog gry</h3>
+            <div class="setting-item">
+              <label>Ścieżka do katalogu Minecraft:</label>
+              <div class="path-input-group">
+                <input type="text" id="game-dir" class="form-input" readonly>
+                <button class="btn btn-secondary" id="btn-change-dir">
+                  <i class="fas fa-folder-open"></i> Zmień
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-desktop"></i> Rozdzielczość</h3>
+            <div class="setting-item resolution-settings">
+              <div class="form-group">
+                <label>Szerokość:</label>
+                <input type="number" id="res-width" class="form-input" value="854" min="640">
+              </div>
+              <div class="form-group">
+                <label>Wysokość:</label>
+                <input type="number" id="res-height" class="form-input" value="480" min="360">
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fullscreen-toggle">
+                  <span>Pełny ekran</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-terminal"></i> Java</h3>
+            <div class="setting-item">
+              <label>Ścieżka do Java (pozostaw puste dla auto-detekcji):</label>
+              <div class="path-input-group">
+                <input type="text" id="java-path" class="form-input" placeholder="Auto-detekcja">
+                <button class="btn btn-secondary" id="btn-find-java">
+                  <i class="fas fa-search"></i> Znajdź
+                </button>
+              </div>
+            </div>
+            <div class="setting-item">
+              <label>Dodatkowe argumenty JVM:</label>
+              <input type="text" id="jvm-args" class="form-input" placeholder="-XX:+UseG1GC -XX:+UnlockExperimentalVMOptions">
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3><i class="fas fa-paint-brush"></i> Wygląd launchera</h3>
+            <div class="setting-item">
+              <label>Motyw kolorystyczny:</label>
+              <div class="theme-options">
+                <button class="theme-btn active" data-theme="dark-purple" style="background: linear-gradient(135deg, #1a1a2e, #6c3ce0);"></button>
+                <button class="theme-btn" data-theme="dark-blue" style="background: linear-gradient(135deg, #0a1628, #1e90ff);"></button>
+                <button class="theme-btn" data-theme="dark-green" style="background: linear-gradient(135deg, #0a2818, #00c853);"></button>
+                <button class="theme-btn" data-theme="dark-red" style="background: linear-gradient(135deg, #1a0a0a, #ff3d00);"></button>
+                <button class="theme-btn" data-theme="midnight" style="background: linear-gradient(135deg, #0d1117, #58a6ff);"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn btn-primary" id="btn-save-settings">
+              <i class="fas fa-save"></i> Zapisz ustawienia
+            </button>
+            <button class="btn btn-secondary" id="btn-reset-settings">
+              <i class="fas fa-undo"></i> Przywróć domyślne
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

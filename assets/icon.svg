@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6c3ce0"/>
+      <stop offset="100%" style="stop-color:#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="block" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#6c3ce0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="80" fill="url(#bg)"/>
+  <!-- Minecraft-style cube -->
+  <g transform="translate(256, 240)">
+    <!-- Top face -->
+    <polygon points="0,-100 120,-40 0,20 -120,-40" fill="#a78bfa" opacity="0.9"/>
+    <!-- Left face -->
+    <polygon points="-120,-40 0,20 0,140 -120,80" fill="#6c3ce0" opacity="0.9"/>
+    <!-- Right face -->
+    <polygon points="120,-40 0,20 0,140 120,80" fill="#8b5cf6" opacity="0.9"/>
+    <!-- Grid lines on top -->
+    <line x1="-60" y1="-70" x2="60" y2="-10" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+    <line x1="-60" y1="-10" x2="60" y2="-70" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+    <!-- Grid lines on left -->
+    <line x1="-120" y1="20" x2="0" y2="80" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+    <line x1="-60" y1="-10" x2="-60" y2="110" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+    <!-- Grid lines on right -->
+    <line x1="120" y1="20" x2="0" y2="80" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+    <line x1="60" y1="-10" x2="60" y2="110" stroke="#1a1a2e" stroke-width="2" opacity="0.3"/>
+  </g>
+  <!-- W letter -->
+  <text x="256" y="440" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="72" fill="white" opacity="0.95">W</text>
+</svg>
